@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>吃出防禦力：營養免疫食光｜彰化社區大學 18週跨世代健康共學課程</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Sans TC 與 Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind 自訂色彩與字體設定 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#F7F3EB',
+                            200: '#EFE8D8',
+                        },
+                        sage: {
+                            50: '#F2F6F2',
+                            100: '#E1ECE1',
+                            200: '#C4D9C4',
+                            500: '#5C8263',
+                            600: '#47684D',
+                            700: '#35503A',
+                            800: '#273C2B',
+                        },
+                        terracotta: {
+                            100: '#FBECE6',
+                            500: '#D97742',
+                            600: '#C05E2B',
+                        },
+                        ochre: {
+                            100: '#FDF3DC',
+                            500: '#D99B26',
+                            600: '#B87E14',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 基礎字級控制，支援長輩放大閱讀模式 */
+        html {
+            font-size: 16px;
+            transition: font-size 0.25s ease;
+        }
+        html.font-large {
+            font-size: 19px;
+        }
+
+        /* 柔和的背景紋理點綴 */
+        .bg-warm-pattern {
+            background-color: #FDFBF7;
+            background-image: radial-gradient(#C4D9C4 0.75px, transparent 0.75px), radial-gradient(#C4D9C4 0.75px, #FDFBF7 0.75px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        /* 列印樣式優化：隱藏不必要按鈕、展開所有課綱、確保色彩清晰 */
+        @media print {
+            body {
+                background: #FFFFFF !important;
+                color: #111827 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-shadow-none {
+                box-shadow: none !important;
+                border: 1px solid #D1D5DB !important;
+            }
+            .print-break-inside {
+                break-inside: avoid;
+            }
+            tr.course-row {
+                display: table-row !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-cream-50 text-stone-800 font-sans antialiased selection:bg-sage-200 selection:text-sage-800">
+
+    <!-- 頂部導覽列 (含字級切換與列印功能) -->
+    <header class="sticky top-0 z-50 bg-cream-50/95 backdrop-blur-md border-b border-sage-200/80 shadow-sm no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- 品牌與學校標示 -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <span class="w-9 h-9 rounded-xl bg-sage-600 text-white flex items-center justify-center shadow-sm group-hover:bg-sage-700 transition">
+                    <!-- 嫩葉圖示 SVG -->
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                    </svg>
+                </span>
+                <div>
+                    <span class="block text-xs font-semibold tracking-wider text-sage-600">彰化社區大學</span>
+                    <span class="block text-base font-bold text-sage-800 leading-tight">吃出防禦力：營養免疫食光</span>
+                </div>
+            </a>
+
+            <!-- 快速導覽連結 (桌機版) -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600">
+                <a href="#core-info" class="hover:text-sage-700 transition">課程理念與目標</a>
+                <a href="#methods" class="hover:text-sage-700 transition">授課與資格</a>
+                <a href="#highlight-design" class="hover:text-sage-700 transition">教學亮點</a>
+                <a href="#syllabus" class="hover:text-sage-700 transition">18週課綱</a>
+            </nav>
+
+            <!-- 無障礙字級調整與列印按鈕 -->
+            <div class="flex items-center gap-2">
+                <div class="inline-flex rounded-xl bg-cream-100 p-1 border border-sage-200" role="group" aria-label="字體大小調整">
+                    <button id="btn-font-normal" onclick="setFontSize('normal')" class="px-2.5 py-1.5 text-xs sm:text-sm font-bold rounded-lg bg-sage-600 text-white shadow-sm transition cursor-pointer">
+                        標準字
+                    </button>
+                    <button id="btn-font-large" onclick="setFontSize('large')" class="px-2.5 py-1.5 text-xs sm:text-sm font-bold rounded-lg text-stone-700 hover:bg-cream-200 transition cursor-pointer">
+                        放大字 A+
+                    </button>
+                </div>
+
+                <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-bold rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white shadow-sm transition cursor-pointer" title="列印或另存為PDF簡章">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                    </svg>
+                    <span class="hidden sm:inline">列印簡章</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主視覺區 (Hero Section) -->
+    <section class="relative overflow-hidden bg-warm-pattern border-b border-sage-200/70 pt-10 pb-14 sm:pt-16 sm:pb-20">
+        <!-- 裝飾用柔光圓形 -->
+        <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-sage-200/40 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-ochre-100/70 blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 text-center">
+            <!-- 頂部標籤 -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sage-100 border border-sage-200 text-sage-800 text-sm font-bold mb-6 shadow-xs">
+                <span class="w-2 h-2 rounded-full bg-terracotta-500 animate-pulse"></span>
+                彰化社區大學 ・ 18週跨世代健康共學課程
+            </div>
+
+            <!-- 課程名稱 -->
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold text-sage-800 tracking-tight leading-tight mb-5">
+                吃出防禦力：<span class="text-terracotta-600">營養免疫食光</span>
+            </h1>
+
+            <!-- 副標題 -->
+            <p class="max-w-2xl mx-auto text-lg sm:text-xl text-stone-700 leading-relaxed mb-8 font-medium">
+                結合營養免疫學、資訊判讀與情緒覺察，破除食安迷思並緩解健康焦慮，陪伴跨世代學員在日常餐桌吃出強健自癒力。
+            </p>
+
+            <!-- 四大關鍵亮點徽章 -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto">
+                <div class="bg-white/90 backdrop-blur-xs border border-sage-200 rounded-2xl p-3.5 sm:p-4 shadow-xs flex flex-col items-center justify-center text-center">
+                    <span class="w-10 h-10 rounded-full bg-sage-100 text-sage-700 flex items-center justify-center mb-2 text-lg font-bold">🤝</span>
+                    <span class="font-bold text-sage-800 text-sm sm:text-base">20–80歲跨齡共學</span>
+                    <span class="text-xs text-stone-500 mt-0.5">青銀交流・世代共好</span>
+                </div>
+
+                <div class="bg-white/90 backdrop-blur-xs border border-sage-200 rounded-2xl p-3.5 sm:p-4 shadow-xs flex flex-col items-center justify-center text-center">
+                    <span class="w-10 h-10 rounded-full bg-terracotta-100 text-terracotta-600 flex items-center justify-center mb-2 text-lg font-bold">💛</span>
+                    <span class="font-bold text-sage-800 text-sm sm:text-base">社會情緒學習 (SEL)</span>
+                    <span class="text-xs text-stone-500 mt-0.5">覺察壓力・安心飲食</span>
+                </div>
+
+                <div class="bg-white/90 backdrop-blur-xs border border-sage-200 rounded-2xl p-3.5 sm:p-4 shadow-xs flex flex-col items-center justify-center text-center">
+                    <span class="w-10 h-10 rounded-full bg-ochre-100 text-ochre-600 flex items-center justify-center mb-2 text-lg font-bold">🔍</span>
+                    <span class="font-bold text-sage-800 text-sm sm:text-base">食安資訊素養</span>
+                    <span class="text-xs text-stone-500 mt-0.5">破解謠言・看懂標示</span>
+                </div>
+
+                <div class="bg-white/90 backdrop-blur-xs border border-sage-200 rounded-2xl p-3.5 sm:p-4 shadow-xs flex flex-col items-center justify-center text-center">
+                    <span class="w-10 h-10 rounded-full bg-sage-100 text-sage-700 flex items-center justify-center mb-2 text-lg font-bold">🥬</span>
+                    <span class="font-bold text-sage-800 text-sm sm:text-base">彰化在地食材實作</span>
+                    <span class="text-xs text-stone-500 mt-0.5">當季植化素・健康料理</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主要內容容器 -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-12">
+
+        <!-- 區塊一：課程理念與課程目標 -->
+        <section id="core-info" class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+            <!-- 課程理念 (左側 5 欄) -->
+            <div class="lg:col-span-5 bg-sage-700 text-white rounded-3xl p-6 sm:p-8 shadow-md flex flex-col justify-between print-shadow-none print-break-inside">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sage-600 text-sage-100 text-xs font-bold tracking-wider mb-4">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                        課程理念
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold mb-4 leading-snug">
+                        用對的食物與好心情，<br>找回身體原本的保護力
+                    </h2>
+                    <p class="text-sage-50 text-base sm:text-lg leading-relaxed bg-sage-800/60 p-5 rounded-2xl border border-sage-600/60">
+                        「結合營養免疫學、資訊判讀與情緒覺察，破除食安迷思並緩解健康焦慮，陪伴跨世代學員在日常餐桌吃出強健自癒力。」
+                    </p>
+                </div>
+
+                <div class="mt-6 pt-5 border-t border-sage-600/70 flex items-center justify-between text-sm text-sage-200">
+                    <span>開課單位：彰化社區大學</span>
+                    <span>總時數：18 週完整課程</span>
+                </div>
+            </div>
+
+            <!-- 課程目標 (右側 7 欄) -->
+            <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-sage-200 shadow-sm print-shadow-none print-break-inside">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-terracotta-100 text-terracotta-600 text-xs font-bold tracking-wider mb-3">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    課程目標
+                </div>
+                <h2 class="text-2xl font-bold text-sage-800 mb-4">五大核心學習面向</h2>
+
+                <!-- 完整目標原文 -->
+                <p class="text-stone-700 text-base sm:text-lg leading-relaxed bg-cream-100/80 p-5 rounded-2xl border border-cream-200 mb-6">
+                    有感於食安謠言引發健康焦慮，本課從營養免疫學出發，教導天然植化素與免疫系統運作原理；培養辨識網路偽科學的資訊素養及健康餐盤實作技能；建立覺察情緒與飲食關聯的穩定心態，進而將正確防病觀念推廣至家庭與彰化在地社區。
+                </p>
+
+                <!-- 五個視覺標籤拆解強調 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                    <div class="p-3 rounded-xl bg-sage-50 border border-sage-100">
+                        <span class="text-xs font-bold text-sage-600 block">01. 課程緣由</span>
+                        <span class="text-sm font-bold text-stone-800">化解食安謠言健康焦慮</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-sage-50 border border-sage-100">
+                        <span class="text-xs font-bold text-sage-600 block">02. 知識理論</span>
+                        <span class="text-sm font-bold text-stone-800">植化素與免疫運作原理</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-sage-50 border border-sage-100">
+                        <span class="text-xs font-bold text-sage-600 block">03. 實作技能</span>
+                        <span class="text-sm font-bold text-stone-800">偽科學辨識與健康餐盤</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-ochre-100/60 border border-ochre-100">
+                        <span class="text-xs font-bold text-ochre-600 block">04. 品德態度</span>
+                        <span class="text-sm font-bold text-stone-800">覺察情緒與飲食穩定心態</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-terracotta-100/60 border border-terracotta-100 sm:col-span-2 md:col-span-2">
+                        <span class="text-xs font-bold text-terracotta-600 block">05. 社區連結</span>
+                        <span class="text-sm font-bold text-stone-800">將防病觀念推廣至家庭與彰化社區</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 區塊二：學員條件限制、授課方式、未來發展計畫 -->
+        <section id="methods" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- 學員條件限制 -->
+            <div class="bg-white rounded-3xl p-6 border border-sage-200 shadow-sm flex flex-col justify-between print-shadow-none print-break-inside">
+                <div>
+                    <div class="w-11 h-11 rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <div class="flex items-center gap-2 mb-2">
+                        <h3 class="text-xl font-bold text-sage-800">條件限制與資格</h3>
+                        <span class="px-2.5 py-0.5 rounded-full bg-sage-100 text-sage-700 text-xs font-bold">初階入門</span>
+                    </div>
+                    <p class="text-stone-700 leading-relaxed mt-3">
+                        本課程為初階入門，歡迎<strong class="text-sage-700">20至80歲</strong>對健康飲食、免疫保健有興趣的民眾報名。無須醫學或營養背景，只要具備基本國台語溝通能力，以及願意嘗試閱讀標籤、動手搭配食材的開放心態即可。
+                    </p>
+                </div>
+                <div class="mt-5 pt-4 border-t border-cream-200 flex flex-wrap gap-2">
+                    <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-cream-100 text-stone-600">#零基礎友善</span>
+                    <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-cream-100 text-stone-600">#國台語雙聲帶</span>
+                </div>
+            </div>
+
+            <!-- 多元授課方式 -->
+            <div class="bg-white rounded-3xl p-6 border border-sage-200 shadow-sm flex flex-col justify-between print-shadow-none print-break-inside">
+                <div>
+                    <div class="w-11 h-11 rounded-2xl bg-ochre-100 text-ochre-600 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-sage-800 mb-3">多元授課方式</h3>
+                    <p class="text-stone-700 leading-relaxed text-sm mb-4">
+                        採「主題探討或簡報介紹」建立觀念，「實物觀賞及樣品教學」認識在地食材，「案例討論與心得分享」破解網路謠言，搭配「團體互動及小組活動」與「講師示範與實際操作」，讓跨齡學員輕鬆共學。
+                    </p>
+                </div>
+                <!-- 5種授課方式視覺標籤 -->
+                <div class="flex flex-wrap gap-1.5">
+                    <span class="px-2.5 py-1 rounded-lg bg-sage-50 border border-sage-200 text-sage-800 text-xs font-bold">📊 主題探討或簡報介紹</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-sage-50 border border-sage-200 text-sage-800 text-xs font-bold">🥕 實物觀賞及樣品教學</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-sage-50 border border-sage-200 text-sage-800 text-xs font-bold">💬 案例討論與心得分享</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-sage-50 border border-sage-200 text-sage-800 text-xs font-bold">👥 團體互動及小組活動</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-sage-50 border border-sage-200 text-sage-800 text-xs font-bold">🍳 講師示範與實際操作</span>
+                </div>
+            </div>
+
+            <!-- 未來發展計畫 -->
+            <div class="bg-white rounded-3xl p-6 border border-sage-200 shadow-sm flex flex-col justify-between print-shadow-none print-break-inside">
+                <div>
+                    <div class="w-11 h-11 rounded-2xl bg-terracotta-100 text-terracotta-600 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-sage-800 mb-3">未來發展計畫</h3>
+                    <p class="text-stone-700 leading-relaxed">
+                        未來將開設進階食療實作，結合<strong class="text-terracotta-600">彰化在地小農食材</strong>與<strong class="text-terracotta-600">高齡營養需求</strong>，培訓學員成為社區健康推廣種子，擴大共好影響力。
+                    </p>
+                </div>
+                <div class="mt-5 pt-4 border-t border-cream-200 flex items-center gap-2 text-xs font-bold text-sage-700">
+                    <span>🌱 延續性：初階觀念 ➔ 進階食療 ➔ 社區種子</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 區塊三：精選教學設計亮點 (第6週範例) -->
+        <section id="highlight-design" class="bg-gradient-to-r from-ochre-100/80 via-cream-100 to-sage-100/70 rounded-3xl p-6 sm:p-8 border border-ochre-500/30 shadow-sm print-shadow-none print-break-inside">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="lg:max-w-xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ochre-500 text-white text-xs font-bold tracking-wider mb-3">
+                        ✨ 精選教學設計亮點示範
+                    </div>
+                    <h2 class="text-2xl font-bold text-sage-800 mb-2">
+                        第6週《破解養生假訊息：成為食安偵探》
+                    </h2>
+                    <p class="text-stone-700 leading-relaxed">
+                        第6週《破解養生假訊息》：先以小組競猜網路謠言破冰，再由講師示範查證三步驟，最後分組實作闢謠圖卡並分享。
+                    </p>
+                </div>
+
+                <!-- 三步驟視覺化流程 -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 flex-1">
+                    <div class="bg-white/95 rounded-2xl p-4 border border-ochre-500/20 shadow-xs">
+                        <span class="text-xs font-bold text-ochre-600 block mb-1">STEP 1 ・ 暖身破冰</span>
+                        <h4 class="font-bold text-stone-800 text-base">小組競猜網路謠言</h4>
+                        <p class="text-xs text-stone-600 mt-1">從長輩群組常見轉傳訊息切入，引發共鳴不說教。</p>
+                    </div>
+                    <div class="bg-white/95 rounded-2xl p-4 border border-ochre-500/20 shadow-xs">
+                        <span class="text-xs font-bold text-sage-600 block mb-1">STEP 2 ・ 核心方法</span>
+                        <h4 class="font-bold text-stone-800 text-base">示範查證三步驟</h4>
+                        <p class="text-xs text-stone-600 mt-1">演練「看來源、查證據、問專家」實用查證工具。</p>
+                    </div>
+                    <div class="bg-white/95 rounded-2xl p-4 border border-ochre-500/20 shadow-xs">
+                        <span class="text-xs font-bold text-terracotta-600 block mb-1">STEP 3 ・ 產出分享</span>
+                        <h4 class="font-bold text-stone-800 text-base">實作闢謠圖卡分享</h4>
+                        <p class="text-xs text-stone-600 mt-1">跨齡合作製作安心圖卡，帶回家與親友分享。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 區塊四：18週完整課程大綱 (互動篩選與表格) -->
+        <section id="syllabus" class="bg-white rounded-3xl p-5 sm:p-8 border border-sage-200 shadow-sm print-shadow-none">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+                <div>
+                    <span class="text-xs font-bold tracking-wider text-sage-600 uppercase">18-WEEK CURRICULUM</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-sage-800 mt-1">18週完整課程大綱</h2>
+                    <p class="text-sm text-stone-600 mt-1">點擊下方分類標籤或輸入關鍵字，快速瀏覽您最感興趣的課程主題。</p>
+                </div>
+
+                <!-- 關鍵字搜尋框 -->
+                <div class="relative w-full md:w-64 no-print">
+                    <input type="text" id="search-input" oninput="filterSyllabus()" placeholder="搜尋主題或關鍵字（如：植化素、彰化）" 
+                        class="w-full pl-9 pr-4 py-2.5 text-sm rounded-xl bg-cream-50 border border-sage-200 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent transition">
+                    <svg class="w-4 h-4 text-stone-400 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- 主題篩選按鈕列 -->
+            <div class="flex flex-wrap gap-2 mb-6 no-print" id="filter-buttons">
+                <button onclick="setCategory('all')" data-cat="all" class="cat-btn active px-4 py-2 rounded-xl text-sm font-bold bg-sage-600 text-white shadow-xs transition cursor-pointer">
+                    全部 18 週
+                </button>
+                <button onclick="setCategory('immune')" data-cat="immune" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-cream-100 text-stone-700 hover:bg-sage-100 transition cursor-pointer">
+                    🛡️ 營養免疫核心
+                </button>
+                <button onclick="setCategory('literacy')" data-cat="literacy" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-cream-100 text-stone-700 hover:bg-sage-100 transition cursor-pointer">
+                    🔍 資訊素養闢謠
+                </button>
+                <button onclick="setCategory('sel')" data-cat="sel" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-cream-100 text-stone-700 hover:bg-sage-100 transition cursor-pointer">
+                    💛 情緒覺察與共學實作
+                </button>
+            </div>
+
+            <!-- 響應式表格容器 -->
+            <div class="overflow-x-auto rounded-2xl border border-sage-200">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-sage-700 text-white text-sm sm:text-base">
+                            <th class="py-3.5 px-4 sm:px-5 font-bold w-24 sm:w-28 whitespace-nowrap">週次</th>
+                            <th class="py-3.5 px-4 sm:px-5 font-bold w-1/3">主題</th>
+                            <th class="py-3.5 px-4 sm:px-5 font-bold">課程內容</th>
+                        </tr>
+                    </thead>
+                    <tbody id="syllabus-tbody" class="divide-y divide-sage-100 text-sm sm:text-base">
+                        <!-- 由 JavaScript 動態渲染 1-18 週資料 -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 無搜尋結果提示 -->
+            <div id="empty-state" class="hidden text-center py-10 text-stone-500">
+                <p class="text-base font-medium">找不到符合條件的週次，請嘗試清除搜尋字詞或切換分類。</p>
+                <button onclick="resetFilters()" class="mt-3 px-4 py-2 rounded-xl bg-sage-100 text-sage-800 text-sm font-bold hover:bg-sage-200 transition cursor-pointer">
+                    顯示全部 18 週課程
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾區 -->
+    <footer class="bg-sage-800 text-sage-100 py-10 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-center sm:text-left">
+                <p class="font-bold text-lg text-white">吃出防禦力：營養免疫食光</p>
+                <p class="text-sm text-sage-300 mt-1">彰化社區大學 ・ 20至80歲跨世代健康共學課程規劃</p>
+            </div>
+            <div class="flex items-center gap-3 no-print">
+                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="px-4 py-2 rounded-xl bg-sage-700 hover:bg-sage-600 text-sm font-bold text-white transition cursor-pointer">
+                    ↑ 回到頂部
+                </button>
+                <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-sm font-bold text-white transition cursor-pointer">
+                    列印課程簡章
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 課程資料與互動邏輯腳本 -->
+    <script>
+        // 18週完整課程資料陣列
+        const syllabusData = [
+            {
+                week: "第1週",
+                title: "遇見營養免疫：啟動身體的防護罩",
+                content: "破冰認識跨齡夥伴，介紹營養免疫學核心概念。透過情緒溫度計覺察自身對健康的擔憂，建立安心共學的班級氛圍。",
+                categories: ["immune", "sel"],
+                badge: "情緒破冰",
+                type: "normal"
+            },
+            {
+                week: "第2週",
+                title: "免疫大軍總動員：認識身體防禦網",
+                content: "運用圖像與生活比喻認識免疫細胞分工。討論壓力與負面情緒如何削弱免疫力，學習簡單的呼吸放鬆與正念覺察練習。",
+                categories: ["immune", "sel"],
+                badge: "免疫與正念",
+                type: "normal"
+            },
+            {
+                week: "第3週",
+                title: "植物的隱形盾牌：植化素大揭密",
+                content: "實物觀賞五色蔬果樣品，認識植化素與抗氧化力。引導學員分享家族飲食記憶，從日常食材中尋找天然的防禦寶藏。",
+                categories: ["immune", "sel"],
+                badge: "實物教學",
+                type: "normal"
+            },
+            {
+                week: "第4週",
+                title: "飲食與情緒的對話：吃出好心情",
+                content: "探討腸道菌相與大腦情緒的雙向連結。學員記錄一週「情緒飲食日記」，覺察壓力性進食，學習用天然食物穩定身心。",
+                categories: ["immune", "sel"],
+                badge: "情緒覺察",
+                type: "normal"
+            },
+            {
+                week: "第5週",
+                title: "食品標籤解密：看穿加工食品偽裝",
+                content: "講師示範解讀食品成分表與營養標示。分組檢視常見市售零食與保健品包裝，培養不盲從廣告的消費資訊判讀力。",
+                categories: ["literacy"],
+                badge: "資訊判讀",
+                type: "normal"
+            },
+            {
+                week: "第6週",
+                title: "破解養生假訊息：成為食安偵探",
+                content: "針對長輩群組常見的抗癌、排毒偏方進行案例討論。演練「看來源、查證據、問專家」查證三步驟，化解資訊恐慌。",
+                categories: ["literacy", "sel"],
+                badge: "★ 教學設計亮點",
+                type: "highlight-design"
+            },
+            {
+                week: "第7週",
+                title: "聰明挑好油：遠離身體慢性發炎",
+                content: "認識Omega-3與各類食用油特性。透過品油體驗與烹調溫度測試，學會依據料理方式選對好油，降低體內發炎反應。",
+                categories: ["immune"],
+                badge: "品油體驗",
+                type: "normal"
+            },
+            {
+                week: "第8週",
+                title: "菇類與多醣體：天然的免疫調節器",
+                content: "介紹香菇、木耳、銀耳等常見菇蕈類的多醣體價值。現場示範低溫保留營養的處理技巧，並分享平價高CP值的日常搭配。",
+                categories: ["immune"],
+                badge: "食材實作",
+                type: "normal"
+            },
+            {
+                week: "第9週",
+                title: "公民素養週",
+                content: "由彰化社區大學安排",
+                categories: ["all"],
+                badge: "全校共同週",
+                type: "civic"
+            },
+            {
+                week: "第10週",
+                title: "彰化在地寶藏：當季蔬果營養學",
+                content: "盤點彰化在地盛產的番石榴、葡萄、花椰菜等農產營養。學習順應節氣飲食，支持在地農業並減少食材碳足跡。",
+                categories: ["immune"],
+                badge: "彰化在地",
+                type: "normal"
+            },
+            {
+                week: "第11週",
+                title: "腸道健康保衛戰：益生菌與膳食纖維",
+                content: "解析腸道作為最大免疫器官的重要性。實作高纖全穀雜糧與發酵食物搭配，改善現代人常見的消化與排便困擾。",
+                categories: ["immune"],
+                badge: "實作搭配",
+                type: "normal"
+            },
+            {
+                week: "第12週",
+                title: "保健食品迷思：吃對還是吃心安？",
+                content: "客觀分析常見維生素與萃取物保健品。練習運用衛福部食藥署資料庫查詢認證標章，建立「食補優先」的理性態度。",
+                categories: ["literacy"],
+                badge: "資料庫查詢",
+                type: "normal"
+            },
+            {
+                week: "第13週",
+                title: "抗壓營養學：給忙碌與焦慮的處方",
+                content: "認識維生素B群、鎂與色胺酸在神經調節的角色。結合小組傾聽練習，分享各自排解生活壓力與照顧長輩的心得。",
+                categories: ["immune", "sel"],
+                badge: "小組傾聽",
+                type: "normal"
+            },
+            {
+                week: "第14週",
+                title: "銀髮與青壯年的共餐桌：跨齡營養設計",
+                content: "針對不同年齡層的咀嚼力與代謝需求進行分組討論。設計一份兼顧長輩好入口、年輕人愛吃的營養免疫家常菜單。",
+                categories: ["sel", "immune"],
+                badge: "跨齡菜單",
+                type: "normal"
+            },
+            {
+                week: "第15週",
+                title: "廚房裡的營養保留術：少油煙健康煮",
+                content: "講師示範水炒法與低溫蒸煮，保留食材最大營養素。學員分組實際操作，體驗不靠重口味調味也能吃出食物原味鮮甜。",
+                categories: ["immune", "sel"],
+                badge: "烹調實作",
+                type: "normal"
+            },
+            {
+                week: "第16週",
+                title: "季節交替不感冒：打造個人防病計畫",
+                content: "整合所學知識，為自己與家人量身訂做一份「四季免疫提升行動表」，包含飲食調整、情緒抒發與睡眠作息規劃。",
+                categories: ["immune", "sel"],
+                badge: "行動規劃",
+                type: "normal"
+            },
+            {
+                week: "第17週",
+                title: "成果展籌備：我們的健康食光故事",
+                content: "各小組整理本學期最受用的闢謠筆記與拿手健康菜色，討論展示海報與分享流程，在團隊合作中練習溝通與互相肯定。",
+                categories: ["sel", "literacy"],
+                badge: "團隊共創",
+                type: "normal"
+            },
+            {
+                week: "第18週",
+                title: "成果展：營養免疫生活家嘉年華",
+                content: "學員上台分享學習蛻變與健康餐盤設計，現場展示防病闢謠海報與創意料理，邀請親友與社區民眾共同見證學習豐收。",
+                categories: ["sel", "literacy", "immune"],
+                badge: "🎉 學期成果展",
+                type: "exhibition"
+            }
+        ];
+
+        let currentCategory = 'all';
+
+        // 渲染課程大綱表格
+        function renderSyllabus(data) {
+            const tbody = document.getElementById('syllabus-tbody');
+            const emptyState = document.getElementById('empty-state');
+            tbody.innerHTML = '';
+
+            if (data.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            data.forEach((item, index) => {
+                const tr = document.createElement('tr');
+                tr.className = 'course-row transition-colors';
+
+                // 依據特別週次設定不同視覺樣式
+                if (item.type === 'civic') {
+                    // 第9週：公民素養週特別樣式
+                    tr.classList.add('bg-cream-200/75', 'border-y-2', 'border-ochre-500/30');
+                    tr.innerHTML = `
+                        <td class="py-4 px-4 sm:px-5 font-bold text-ochre-600 align-top whitespace-nowrap">${item.week}</td>
+                        <td class="py-4 px-4 sm:px-5 font-bold text-stone-800 align-top">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span>${item.title}</span>
+                                <span class="px-2 py-0.5 text-xs rounded-md bg-ochre-500 text-white font-bold">${item.badge}</span>
+                            </div>
+                        </td>
+                        <td class="py-4 px-4 sm:px-5 text-stone-700 font-medium align-top">${item.content}</td>
+                    `;
+                } else if (item.type === 'exhibition') {
+                    // 第18週：成果展亮點標示
+                    tr.classList.add('bg-terracotta-100/50', 'hover:bg-terracotta-100/80');
+                    tr.innerHTML = `
+                        <td class="py-4 px-4 sm:px-5 font-bold text-terracotta-600 align-top whitespace-nowrap">${item.week}</td>
+                        <td class="py-4 px-4 sm:px-5 font-bold text-sage-800 align-top">
+                            <div class="flex flex-col gap-1.5">
+                                <span class="inline-block w-fit px-2.5 py-0.5 text-xs rounded-full bg-terracotta-500 text-white font-bold shadow-xs">${item.badge}</span>
+                                <span>${item.title}</span>
+                            </div>
+                        </td>
+                        <td class="py-4 px-4 sm:px-5 text-stone-700 leading-relaxed align-top">${item.content}</td>
+                    `;
+                } else if (item.type === 'highlight-design') {
+                    // 第6週：教學設計亮點標示
+                    tr.classList.add('bg-ochre-100/40', 'hover:bg-ochre-100/70');
+                    tr.innerHTML = `
+                        <td class="py-4 px-4 sm:px-5 font-bold text-sage-700 align-top whitespace-nowrap">${item.week}</td>
+                        <td class="py-4 px-4 sm:px-5 font-bold text-sage-800 align-top">
+                            <div class="flex flex-col gap-1.5">
+                                <span class="inline-block w-fit px-2.5 py-0.5 text-xs rounded-full bg-ochre-500 text-white font-bold">${item.badge}</span>
+                                <span>${item.title}</span>
+                            </div>
+                        </td>
+                        <td class="py-4 px-4 sm:px-5 text-stone-700 leading-relaxed align-top">${item.content}</td>
+                    `;
+                } else {
+                    // 一般週次交替底色
+                    tr.classList.add(index % 2 === 0 ? 'bg-white' : 'bg-cream-50/70', 'hover:bg-sage-50/80');
+                    tr.innerHTML = `
+                        <td class="py-4 px-4 sm:px-5 font-bold text-sage-700 align-top whitespace-nowrap">${item.week}</td>
+                        <td class="py-4 px-4 sm:px-5 font-bold text-stone-800 align-top">
+                            <div class="flex flex-col gap-1">
+                                <span>${item.title}</span>
+                                <span class="inline-block w-fit px-2 py-0.5 text-xs rounded-md bg-sage-100 text-sage-700 font-medium">${item.badge}</span>
+                            </div>
+                        </td>
+                        <td class="py-4 px-4 sm:px-5 text-stone-700 leading-relaxed align-top">${item.content}</td>
+                    `;
+                }
+
+                tbody.appendChild(tr);
+            });
+        }
+
+        // 設定分類篩選
+        function setCategory(category) {
+            currentCategory = category;
+            
+            // 更新按鈕樣式
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.classList.remove('bg-cream-100', 'text-stone-700', 'hover:bg-sage-100');
+                    btn.classList.add('bg-sage-600', 'text-white', 'shadow-xs');
+                } else {
+                    btn.classList.remove('bg-sage-600', 'text-white', 'shadow-xs');
+                    btn.classList.add('bg-cream-100', 'text-stone-700', 'hover:bg-sage-100');
+                }
+            });
+
+            filterSyllabus();
+        }
+
+        // 綜合篩選 (分類 + 關鍵字搜尋)
+        function filterSyllabus() {
+            const keyword = document.getElementById('search-input').value.trim().toLowerCase();
+
+            const filtered = syllabusData.filter(item => {
+                // 分類比對 (第9週公民素養週在切換至特定主題時可選擇保留或過濾，這裡設定僅在 'all' 或搜尋符合時顯示，讓分類更精準)
+                const matchCategory = currentCategory === 'all' || item.categories.includes(currentCategory);
+                
+                // 關鍵字比對
+                const matchKeyword = keyword === '' || 
+                    item.week.toLowerCase().includes(keyword) ||
+                    item.title.toLowerCase().includes(keyword) ||
+                    item.content.toLowerCase().includes(keyword) ||
+                    item.badge.toLowerCase().includes(keyword);
+
+                return matchCategory && matchKeyword;
+            });
+
+            renderSyllabus(filtered);
+        }
+
+        // 重設篩選條件
+        function resetFilters() {
+            document.getElementById('search-input').value = '';
+            setCategory('all');
+        }
+
+        // 字級切換功能 (標準 / 放大)
+        function setFontSize(size) {
+            const htmlEl = document.documentElement;
+            const btnNormal = document.getElementById('btn-font-normal');
+            const btnLarge = document.getElementById('btn-font-large');
+
+            if (size === 'large') {
+                htmlEl.classList.add('font-large');
+                btnLarge.classList.add('bg-sage-600', 'text-white', 'shadow-sm');
+                btnLarge.classList.remove('text-stone-700', 'hover:bg-cream-200');
+                btnNormal.classList.remove('bg-sage-600', 'text-white', 'shadow-sm');
+                btnNormal.classList.add('text-stone-700', 'hover:bg-cream-200');
+            } else {
+                htmlEl.classList.remove('font-large');
+                btnNormal.classList.add('bg-sage-600', 'text-white', 'shadow-sm');
+                btnNormal.classList.remove('text-stone-700', 'hover:bg-cream-200');
+                btnLarge.classList.remove('bg-sage-600', 'text-white', 'shadow-sm');
+                btnLarge.classList.add('text-stone-700', 'hover:bg-cream-200');
+            }
+        }
+
+        // 頁面載入後初始化課綱表格
+        window.addEventListener('DOMContentLoaded', () => {
+            renderSyllabus(syllabusData);
+        });
+    </script>
+</body>
+</html>
